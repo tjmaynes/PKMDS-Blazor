@@ -1,0 +1,15 @@
+{
+	admin off
+	persist_config off
+}
+
+:8080 {
+	root * /srv
+	@navigation header Accept *text/html*
+	handle @navigation {
+		try_files {path} /index.html
+	}
+	file_server {
+		precompressed br gzip
+	}
+}

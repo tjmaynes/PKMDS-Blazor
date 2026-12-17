@@ -1,0 +1,12 @@
+**
+!global.json
+!Directory.*.props
+!Directory.Build.targets
+!Pkmds.Core/
+!Pkmds.Rcl/
+!Pkmds.Web/
+!tools/stamp-service-worker.mjs
+!tools/verify-service-worker-assets.mjs
+!Caddyfile
+**/bin/
+**/obj/

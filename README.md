@@ -55,6 +55,39 @@ Special thanks to [Kaphotics](https://github.com/kwsch/), as well as [all the co
 
 Project Pokémon forums thread: https://projectpokemon.org/home/forums/topic/63302-pkmds-pok%C3%A9mon-save-editor-for-web/
 
+## Run with Podman or Docker
+
+From the repository root, build and run the web editor locally.
+
+```sh
+podman build -t localhost/pkmds:local .
+podman run --rm --read-only --cap-drop=ALL -p 127.0.0.1:8080:8080 localhost/pkmds:local
+```
+
+Open <http://localhost:8080>. Docker users can substitute `docker` for `podman`.
+For a network deployment, serve the site at the root of a dedicated HTTPS hostname.
+The image serves the published WebAssembly app on port 8080 as a non-root user.
+Save backups and Bank data live in the browser, so export important data before
+changing origins. External sprites and the bug reporting service remain separate.
+
+### Publish with Podman
+
+On macOS, initialize a Podman machine once with `podman machine init` if
+you don't have one, then start it with `podman machine start`. For a private
+certificate authority, ensure the machine trusts the registry certificate.
+Log in to your registry and pass the destination as the required argument.
+
+```sh
+podman login registry.example.com
+./scripts/deploy.sh registry.example.com/team/pkmds:1.0.1
+```
+
+An optional `https://` prefix is accepted. A bare registry host uses the
+`pkmds` repository. Omit the tag to use the first 12 characters of the current
+Git commit. The script builds the working tree for Linux AMD64 and ARM64,
+pushes both under one tag, and prints the digest for a pinned deployment.
+Use a clean checkout for releases. The script does not restart any services.
+
 ## Roadmap
 
 PKMDS is working toward 100% feature parity with PKHeX. See the [PKHeX Parity Roadmap](PKHEX_PARITY_ROADMAP.md) for a comprehensive breakdown of planned features and implementation status.
